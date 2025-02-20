@@ -1,5 +1,5 @@
 # Bookish API Documentation
-**# (Not finished!)**
+** (Not finished!)**
 
 ## USER AUTHENTICATION/AUTHORIZATION
 
