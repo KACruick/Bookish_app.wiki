@@ -339,6 +339,8 @@ Body:
 ```
 
 
+***
+
 
 ## **Books**
 
@@ -354,7 +356,8 @@ Returns all books in the system.
 * **Successful Response:**
     * Status Code: `200`
     * Body:
-        ```
+
+    ```
     {
           "books": [
             {
@@ -372,11 +375,32 @@ Returns all books in the system.
               "createdAt": "2023-05-01",
               "updatedAt": "2023-05-01",
               "avgRating": 4.5,
-              "numReviews": 10
-            }
+              "numReviews": 10,
+              "reviews": [ 
+                          {
+                           "id": 1,
+                           "bookId": 1, 
+                           "userId": 1, 
+                           "review": "Amazing book, loved every part!",
+                           "rating": 5,
+                           "createdAt": "2023-05-10",
+                           "updatedAt": "2023-05-10" 
+                           }, 
+                           {
+                           "id": 2,
+                           "bookId": 1,
+                           "userId": 2,
+                           "review": "Great read, highly recommended!",
+                           "rating": 4,
+                           "createdAt": "2023-06-15",
+                           "updatedAt": "2023-06-15" 
+                           }
+                         ]
 
-          		]
-        }
+                     }
+
+                  ]
+               }
         ```
 
 
@@ -410,9 +434,28 @@ Returns details of a specific book by its `id`.
           "createdAt": "2023-05-01",
           "updatedAt": "2023-05-01",
     	  "avgRating": 4.5,
-          "numReviews": 10
-        }
-
+          "numReviews": 10,
+          "reviews": [ 
+                      {
+                      "id": 1,
+                      "bookId": 1, 
+                      "userId": 1, 
+                      "review": "Amazing book, loved every part!",
+                      "rating": 5,
+                      "createdAt": "2023-05-10",
+                      "updatedAt": "2023-05-10" 
+                      }, 
+                      {
+                       "id": 2,
+                       "bookId": 1,
+                       "userId": 2,
+                       "review": "Great read, highly recommended!",
+                       "rating": 4,
+                       "createdAt": "2023-06-15",
+                       "updatedAt": "2023-06-15" 
+                       }
+                       ]
+                                }
 ```
 
 
@@ -571,6 +614,8 @@ Deletes an existing book from the system.
 ```
 
 
+***
+
 
 ## **Reviews**
 
@@ -658,11 +703,9 @@ Body:
 {
   "message": "User already has a review for this product"
 }
-Error Response: Review Not Found
-
 ```
 
-
+Error Response: Review Not Found
 
 * `Status Code: 404`
 * `Headers: Content-Type: application/json`
@@ -817,6 +860,8 @@ Body:
 ```
 
 
+***
+
 
 ## **Bookshelves**
 
@@ -901,7 +946,7 @@ Body:
 
 
 **Edit a Bookshelf \
-**Allows a user to edit an existing bookshelf's name and/or description.
+**Allows a user to edit an existing bookshelf.
 
 
 
@@ -914,7 +959,7 @@ Body:
 ```
 {
   "name": "Updated Fiction Collection",
-
+  “books”: [3, 1, 5, 2]
 }
 ```
 
@@ -941,12 +986,74 @@ Body:
 {
   "message": "Bad Request",
   "errors": {
-    "name": "Bookshelf name is required"
+    "name": "Bookshelf name is required",
+    "books": "Books order must be an array of book IDs"
   }
 }
 
 ```
 
+**Remove a book from a Bookshelf**
+
+* Method: `DELETE`
+* Route path: `/api/bookshelves/:id/books/:bookId`
+* Authentication Required: Yes
+
+
+#### **Successful Response**
+
+
+
+* Status Code: `200`
+
+
+```
+{
+  "message": "Book successfully removed from bookshelf"
+}
+```
+
+
+
+#### **Error Responses**
+
+
+
+* **Bookshelf Not Found \
+**Status Code: `404`
+
+
+```
+{
+  "message": "Bookshelf not found"
+}
+
+```
+
+
+
+* **Book Not Found in Bookshelf \
+**Status Code: `404`
+
+
+```
+{
+  "message": "Book not found in bookshelf"
+}
+
+```
+
+
+
+* **Unauthorized \
+**Status Code: `401`
+
+
+```
+{
+  "message": "Unauthorized"
+}
+```
 
 
 *
@@ -968,6 +1075,10 @@ Body:
 "message": "Bookshelf successfully deleted"
  }
 ```
+
+
+***
+
 
 **Bookclubs**
 
@@ -1082,6 +1193,130 @@ Body: \
     }
 ```
 
+**Add members to a bookclub**
+
+**Method:** <code>POST \
+</code>**Route path:** <code>/api/bookclubs/:id/members \
+</code>**Authentication Required:** Yes
+
+
+##### **Request Body**
+
+{ 
+
+"userId": 2 // The user being added to the book club 
+
+}
+
+
+##### **Successful Response**
+
+Status Code: `201`
+
+
+```
+{ "message": "User successfully added to the book club" }
+```
+
+
+
+##### **Error Responses**
+
+
+
+1. **User Already a Member \
+**Status Code: `400`
+
+    ```
+    { "message": "User is already a member of this book club" }
+    ```
+
+
+2. **<code>Book Club Not Found</code></strong>
+
+    ```
+    Status Code: 404
+    { "message": "Book club not found" }
+    ```
+
+
+3. **<code>Unauthorized</code></strong>
+
+    ```
+    Status Code: 401
+    { "message": "Unauthorized" }
+
+    ```
+
+
+
+#### **Remove a Member from a Bookclub**
+
+**Method:** <code>DELETE \
+</code>**Route path:** <code>/api/bookclubs/:id/members/:userId \
+</code>**Authentication Required:** Yes
+
+
+##### **Successful Response**
+
+Status Code: `200`
+
+json
+
+Copy
+
+
+```
+{
+  "message": "User successfully removed from the book club"
+}
+```
+
+
+
+##### **Error Responses**
+
+
+
+1. **User Not a Member \
+**Status Code: `404`
+
+
+```
+{
+  "message": "User is not a member of this book club"
+}
+
+```
+
+
+
+1. **Book Club Not Found \
+**Status Code: `404`
+
+
+```
+{
+  "message": "Book club not found"
+}
+
+```
+
+
+
+1. **Unauthorized \
+**Status Code: `401`
+
+
+```
+{
+  "message": "Unauthorized"
+}
+```
+
+
+***
+
 
 **Friends**
 
@@ -1095,14 +1330,6 @@ Body: \
 * **Method**: POST
 * **Route path**: `/api/friends/:userId`
 * **Require Authentication**: Yes
-* **Request Body**:
-
-
-```
-{
-  "message": "I'd love to be friends!"
-}
-```
 
 
 **Successful Response**: \
@@ -1114,6 +1341,37 @@ Body: \
 }
 ```
 
+##### **Error Responses (Body Validation Errors):**
+
+
+
+1. **Sending Request to Self**
+    * **Status Code:** 400
+    * **Response Body:**
+
+        ```
+        {
+
+          "message": "Bad Request",
+          "errors": {
+            "userId": "You cannot send a friend request to yourself"
+          }
+        }
+
+        ```
+
+
+
+2. **User Not Found**
+    * **Status Code:** 404
+    * **Response Body:**
+
+
+```
+{
+  "message": "User not found"
+    }
+```
 
 **Accept a Friend Request \
 **Allows a user to accept a pending friend request.
@@ -1154,10 +1412,12 @@ Body: \
 }
 ```
 
+***
+
 
 **Community Activity**
 
--view friend’s activity in posts that are autogenerated 
+-view friend’s activity in posts 
 
 -comment on friend’s posts 
 
@@ -1180,18 +1440,43 @@ Body: \
     {
       "id": 1,
       "userId": 1,
+      “username”: “User1”,
+      “profilePicture”: “URL”,
       "post": "Just finished reading 'The Great Adventure'!",
       "createdAt": "2023-02-19"
     },
     {
       "id": 2,
       "userId": 2,
+      “username”: “User2”,
+      “profilePicture”: “URL”,
       "post": "Started a new book: 'Sci-Fi Adventures'.",
       "createdAt": "2023-02-18"
     }
-  ]
+  ],
+  "pagination": { "page": 1, "limit": 10, "totalPosts": 100 }
 }
 ```
+
+**Liking a Friend’s Post **
+
+Allows a user to like a friend's post.
+
+**Method:** POST \
+**Route path:** <code>/api/activity/friends/:postId/like \
+</code>**Require Authentication:** Yes
+
+##### **Successful Response:**
+
+Status Code: `201`
+
+
+```
+ {
+  "message": "Liked successfully"
+ }
+```
+
 
 
 **Comment on a Friend’s Post \
@@ -1199,16 +1484,16 @@ Body: \
 
 
 
-* **Method**: POST
-* **Route path**: `/api/activity/friends/:postId/comments`
-* **Require Authentication**: Yes
-* **Request Body**:
+**Method**: POST
+**Route path**: `/api/activity/friends/:postId/comments`
+**Require Authentication**: Yes
+**Request Body**:
 
 
 ```
-{
+ {
   "comment": "Sounds like a great book!"
-}
+ }
 ```
 
 
@@ -1216,12 +1501,52 @@ Body: \
 Status Code: 201 \
 Body:
 ```
-{
+ {
   "id": 1,
   "postId": 1,
   "comment": "Sounds like a great book!",
   "userId": 1,
+  "username": "User1",
   "createdAt": "2023-02-19"
-}
+ }
+```
+**Error Responses**
+
+
+
+**Empty Comment**
+
+If the `comment` field is provided but is empty.
+
+Status Code: `400 \
+`Response Body:
+
+```
+ {
+  "message": "Bad Request",
+  "errors": {
+    "comment": "Comment cannot be empty"
+   }
+ }
+
+```
+
+
+
+**Comment Too Long**
+
+If the `comment` field exceeds the maximum length (e.g., more than 500 characters).
+
+Status Code: `400 \
+`Response Body:
+
+```
+  {
+    "message": "Bad Request",
+    "errors": {
+      "comment": "Comment cannot exceed 500 characters"
+   }
+ }
+```
 
 -Delete, edit comments? 
