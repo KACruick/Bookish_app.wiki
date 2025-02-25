@@ -812,7 +812,7 @@ Body:
 
 
 
-#### **Delete a Review**
+### **Delete a Review**
 
 Delete an existing review.
 
@@ -865,7 +865,7 @@ Body:
 ## **Bookshelves**
 
 
-**Create a Bookshelf
+### **Create a Bookshelf
 **Allows a user to create a new bookshelf.
 
 
@@ -911,7 +911,7 @@ Body:
 ```
 
 
-**View a Bookshelf \
+### **View a Bookshelf \
 **Returns details of a specific bookshelf by its id.
 
 
@@ -944,7 +944,7 @@ Body:
 ```
 
 
-**Edit a Bookshelf \
+### **Edit a Bookshelf \
 **Allows a user to edit an existing bookshelf.
 
 
@@ -992,7 +992,7 @@ Body:
 
 ```
 
-**Remove a book from a Bookshelf**
+### **Remove a book from a Bookshelf**
 
 * Method: `DELETE`
 * Route path: `/api/bookshelves/:id/books/:bookId`
@@ -1057,10 +1057,7 @@ Body:
 
 *
 
-**Delete a Bookshelf 
-
-
-
+### **Delete a Bookshelf 
 
 * **Method**: DELETE
 * **Route path**: `/api/bookshelves/:id`
@@ -1082,7 +1079,7 @@ Body:
 ## **Bookclubs**
 
 
-**Create a Bookclub \
+### **Create a Bookclub \
 **Allows a user to create a new book club.
 
 
@@ -1117,7 +1114,7 @@ Body: \
 ```
 
 
-**View a Bookclub \
+### **View a Bookclub \
 **Returns details of a book club.
 
 
@@ -1142,7 +1139,7 @@ Body: \
 ```
 
 
-**Edit a Bookclub \
+### **Edit a Bookclub \
 **Allows a user to update a book club.
 
 
@@ -1176,7 +1173,7 @@ Body:
 ```
 
 
-**Delete a Bookclub \
+### **Delete a Bookclub \
 
 
 * **Method**: DELETE
@@ -1192,7 +1189,7 @@ Body: \
     }
 ```
 
-**Add members to a bookclub**
+### **Add members to a bookclub**
 
 **Method:** <code>POST \
 </code>**Route path:** <code>/api/bookclubs/:id/members \
@@ -1249,7 +1246,7 @@ Status Code: `201`
 
 
 
-#### **Remove a Member from a Bookclub**
+### **Remove a Member from a Bookclub**
 
 **Method:** <code>DELETE \
 </code>**Route path:** <code>/api/bookclubs/:id/members/:userId \
@@ -1321,7 +1318,7 @@ Copy
 
 -create(send requests, accept requests), view, edit, delete
 
-**Send a Friend Request \
+### **Send a Friend Request \
 **Allows a user to send a friend request to another user.
 
 
@@ -1392,7 +1389,7 @@ Body: \
 ```
 
 
-**Delete a Friend \
+### **Delete a Friend \
 **Allows a user to remove a friend from their friend list.
 
 
@@ -1420,7 +1417,7 @@ Body: \
 
 -comment on friend’s posts 
 
-**View Friend’s Activity \
+### **View Friend’s Activity \
 **Returns the recent activity of a user’s friends, such as posts or new books added.
 
 
@@ -1457,7 +1454,7 @@ Body: \
 }
 ```
 
-**Liking a Friend’s Post **
+### **Liking a Friend’s Post **
 
 Allows a user to like a friend's post.
 
@@ -1478,7 +1475,7 @@ Status Code: `201`
 
 
 
-**Comment on a Friend’s Post \
+### **Comment on a Friend’s Post \
 **Allows a user to comment on a friend's post.
 
 
