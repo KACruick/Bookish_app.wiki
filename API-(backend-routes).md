@@ -1079,7 +1079,7 @@ Body:
 ***
 
 
-**Bookclubs**
+## **Bookclubs**
 
 
 **Create a Bookclub \
@@ -1317,7 +1317,7 @@ Copy
 ***
 
 
-**Friends**
+## **Friends**
 
 -create(send requests, accept requests), view, edit, delete
 
@@ -1414,7 +1414,7 @@ Body: \
 ***
 
 
-**Community Activity**
+## **Community Activity**
 
 -view friend’s activity in posts 
 
